@@ -4,17 +4,112 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 7px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #272727;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #252525;
+        }
+
+        input {
+            width: 95%;
+            padding: 7px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 7px;
+            background-color: #a59550;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background-color: #a59550;
+            cursor: not-allowed;
+        }
+
+       
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .form-header span {
+            background-color: #3b3b3b;
+            color: #fff;
+            padding: 10px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .form-header h2 {
+            margin: 0;
+            color: #333;
+        }
+
+        .form-description {
+            text-align: center;
+            color: #3a3939;
+            margin-bottom: 20px;
+        }
+        
+           
+           
+        
+    </style>
 </head>
 <body>
-    
+
     <form>
+        <div class="form-header">
+            
+            <h2>Novo Cadastro</h2>
+        </div>
+        <p class="form-description">Preencha os dados abaixo para começar.</p>
         <h1>Cadastro de Usuário</h1>
         <div>
             <div>
                 <label for="username">Username</label>
             </div>
             <div>
-                <input type="text" id="username">
+                <input type="text" id="username" placeholder="ex: joao.silva">
             </div>
         </div>
         <div>
@@ -22,7 +117,7 @@
                 <label for="email">E-mail</label>
             </div>
             <div>
-                <input type="email" id="email">
+                <input type="email" id="email" placeholder="voce@email.com">
             </div>
         </div>
         <div>
@@ -30,57 +125,61 @@
                 <label for="senha">Senha</label>
             </div>
             <div>
-                <input type="password" id="senha">
+                <input type="password" id="senha" placeholder="Mínimo 8 caracteres">
             </div>
         </div>
         <div>
-            <button id="btnCadastrarUsuario" type="submit">Cadastrar</button>
+            <button id="btnCadastrarUsuario" type="submit" disabled>Cadastrar</button>
         </div>
-
     </form>
 
-</body>
-<script>
+    <script>
+        const btnCadastrarUsuario = document.getElementById("btnCadastrarUsuario");
+        const username = document.getElementById("username");
+        const email = document.getElementById("email");
+        const senha = document.getElementById("senha");
 
-    const btnCadastrarUsuario = document.getElementById("btnCadastrarUsuario")
-  
-    btnCadastrarUsuario.addEventListener("click", cadastrarUsuario)
-
-    async function cadastrarUsuario(e)
-    {
-        e.preventDefault()
-
-        const username = document.getElementById("username")
-        const email = document.getElementById("email")
-        const senha = document.getElementById("senha")
-  
-
-        const url = "/user/create"
-
-       const response = await fetch(url, { 
-            method:'POST',
-            headers:{
-                'Content-Type':'application/json'
-            },
-            body: JSON.stringify(
-                {
-                    username : username.value,
-                    email: email.value,
-                    senha: senha.value
-                }
-            )
-        })
-
-        const data = await response.json()
-
-        if(!response.ok)
-        {
-            console.log("Ocorreu um erro na requisção")
+        // Enable button only if all fields are filled
+        function validateForm() {
+            if (username.value && email.value && senha.value.length >= 8) {
+                btnCadastrarUsuario.disabled = false;
+            } else {
+                btnCadastrarUsuario.disabled = true;
+            }
         }
 
-        console.log(data)
+        username.addEventListener("input", validateForm);
+        email.addEventListener("input", validateForm);
+        senha.addEventListener("input", validateForm);
 
-    }
+        btnCadastrarUsuario.addEventListener("click", cadastrarUsuario);
 
-</script>
+        async function cadastrarUsuario(e) {
+            e.preventDefault();
+
+            const url = "/user/create";
+
+            const response = await fetch(url, { 
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    username: username.value,
+                    email: email.value,
+                    senha: senha.value
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                console.log("Ocorreu um erro na requisição");
+            }
+
+            console.log(data);
+        }
+    </script>
+
+</body>
 </html>

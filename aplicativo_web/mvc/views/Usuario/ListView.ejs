@@ -3,56 +3,156 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>List</title>
+    <title>Lista de Usuários</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000000;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #a59550;
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .table-container {
+            width: 100%;
+            max-width: 900px;
+            overflow-x: auto;
+            background-color: #333;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #1f1e1e;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #2c2c2c;
+        }
+
+        th {
+            background-color: #a59550;
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        tr {
+            background-color: #1f1e1e;
+        }
+
+        tr:hover {
+            background-color: #333333;
+        }
+
+        td {
+            font-size: 14px;
+            color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: #5cb85c;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #a59550;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #a59550;
+        }
+
+        .add-user {
+            margin-bottom: 20px;
+        }
+    </style>
 </head>
 <body>
     <h1>Lista de Usuários</h1>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Username</th>
-                <th>Email</th>
-                <th>Senha</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-            <% for(usuario of usuarios)  {%> 
+    <!-- Botão para cadastrar novo usuário -->
+    <div class="add-user">
+        <a href="/user/create">
+            <button>Cadastrar Novo Usuário</button>
+        </a>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
                 <tr>
-                    <td><%= usuario.id %></td>
-                    <td><%= usuario.username %></td>
-                    <td><%= usuario.email %></td>
-                    <td><%= usuario.password %></td>
-                    <td>
-                        <a href="/user/edit/<%= usuario.id %>">Editar</a>
-                        <button onclick="apagarUsuario('<%= usuario.id %>')" id="btnApagar">Apagar</button>
-                    </td>
+                    <th>Id</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Senha</th>
+                    <th>Ações</th>
                 </tr>
-            <% } %> 
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                <% for(usuario of usuarios) { %> 
+                    <tr>
+                        <td><%= usuario.id %></td>
+                        <td><%= usuario.nome %></td>
+                        <td><%= usuario.email %></td>
+                        <td><%= usuario.senha %></td>
+                        <td>
+                            <a href="/user/edit/<%= usuario.id %>">Editar</a>
+                            <button onclick="apagarUsuario('<%= usuario.id %>')" id="btnApagar">Apagar</button>
+                        </td>
+                    </tr>
+                <% } %> 
+            </tbody>
+        </table>
+    </div>
 
+    <script>
+        async function apagarUsuario(id) {
+            const url = "/user/delete/" + id;
 
-</body>
+            const response = await fetch(url, { method: 'DELETE' });
 
-<script>
-    async function apagarUsuario(id)
-    {
-       const url = "/user/delete/"+id
+            const data = await response.json();
 
-       const response = await fetch(url, {method:'DELETE'})
+            if (!response.ok) {
+                console.log("Ocorreu um erro na requisição");
+            }
 
-        const data = await response.json()
-
-        if(!response.ok)
-        {
-            console.log("Ocorreu um erro na requisção")
+            console.log(data);
+            location.reload();
         }
-
-        console.log(data)
-        location.reload()
-    }
-</script>
+    </script>
+</body>
 </html>

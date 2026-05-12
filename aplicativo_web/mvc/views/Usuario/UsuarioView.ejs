@@ -3,9 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usuário - Index</title>
+    <title>Barbearia - Bem-vindo</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: url('https://images.unsplash.com/photo-1519413849785-6db8e4f1b91b') no-repeat center center fixed;
+            background-size: cover;
+            color: #a59550;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.966); /* Adiciona um efeito de escurecimento */
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .buttons a {
+            text-decoration: none;
+            padding: 15px 30px;
+            background-color: #272727;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .buttons a:hover {
+            background-color: #a59550;
+        }
+
+        .logo {
+            position: absolute;
+            top: 90px;
+            left: 435px;
+            z-index: 3;
+        }
+
+        .logo img {
+            width: 190px;
+        }
+
+        .navbar {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 3;
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #a59550;
+        }
+    </style>
 </head>
 <body>
-    <h1>Você está em Index</h1>
+    <div class="overlay"></div>
+    <div class="logo">
+        
+        <img src="data:image/png;base64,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" alt="Logo da Barbearia" class="logo">
+    </div>
+    <div class="navbar">
+        
+      
+    </div>
+    <div class="content">
+        <h1>Bem-vindo à Barbearia</h1>
+        <p>Transformando seu visual com estilo e elegância.</p>
+        <div class="buttons">
+            <a href="/user/create">Agendar Horário</a>
+        </div>
+    </div>
 </body>
 </html>
